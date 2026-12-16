@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050811">
+  <meta name="description" content="INTERSTELLAR: FIRST CONTACT — a cinematic pixel-art space shooter.">
+  <title>INTERSTELLAR: FIRST CONTACT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Interstellar home"><span class="mark">✦</span> I N T E R S T E L L A R</a>
+      <div class="top-status"><span class="status-dot"></span> UGC NETWORK <span class="top-divider">/</span> 2247</div>
+    </header>
+
+    <section id="title-screen" class="screen title-screen">
+      <div class="title-copy">
+        <p class="eyebrow"><span></span> UNITED GALACTIC COALITION // CLASSIFIED BRIEFING</p>
+        <h1>INTER<span>STELLAR</span></h1>
+        <div class="subtitle">F I R S T &nbsp; C O N T A C T</div>
+        <p class="intro">Nineteen systems. One signal. Something ancient is waking up.</p>
+        <div class="title-actions">
+          <button id="start-btn" class="primary-btn"><span>▶</span> INITIATE FIRST FLIGHT</button>
+          <button id="briefing-btn" class="secondary-btn">MISSION BRIEFING <span>↗</span></button>
+        </div>
+        <div class="title-foot"><span>CAMPAIGN // CHAPTER 01</span><span>BUILD 0.1.0 — FLIGHT TEST</span></div>
+      </div>
+      <div class="ship-stage" aria-label="R-27 Wraith fighter display">
+        <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+        <div class="stage-label label-top">R-27 / WRAITH</div>
+        <div class="stage-label label-bottom">TACTICAL FIGHTER // UGC</div>
+        <div class="ship-art">
+          <div class="ship-glow"></div>
+          <svg viewBox="0 0 620 420" role="img" aria-label="Angular R-27 Wraith spacecraft">
+            <defs>
+              <linearGradient id="hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5edf4"/><stop offset=".48" stop-color="#65798a"/><stop offset="1" stop-color="#202c3a"/></linearGradient>
+              <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b7c8d5"/><stop offset="1" stop-color="#263646"/></linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9df9ff"/><stop offset="1" stop-color="#087d9b"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <g transform="translate(310 210)">
+              <ellipse cx="0" cy="144" rx="112" ry="18" fill="#00d9ff" opacity=".17" filter="url(#glow)"/>
+              <path d="M-34 22 L-246 142 L-190 37 L-75 -35 L-50 -126 L0 -184 L50 -126 L75 -35 L190 37 L246 142 L34 22 L0 65Z" fill="url(#wing)" stroke="#d4e0e9" stroke-width="3"/>
+              <path d="M-42 -62 L-75 -35 L-190 37 L-145 30 L-55 -8Z M42 -62 L75 -35 L190 37 L145 30 L55 -8Z" fill="#1a2938"/>
+              <path d="M-20 88 L-48 150 L-85 155 L-63 84Z M20 88 L48 150 L85 155 L63 84Z" fill="#344b5e" stroke="#8296a7" stroke-width="2"/>
+              <path d="M-20 105 L-35 160 L-56 170 L-43 111Z M20 105 L35 160 L56 170 L43 111Z" fill="#00dfff" opacity=".95"/>
+              <path d="M0 -184 L30 -102 L25 45 L0 100 L-25 45 L-30 -102Z" fill="url(#hull)" stroke="#eff7fc" stroke-width="2"/>
+              <path d="M-18 -114 L0 -155 L18 -114 L11 -53 L-11 -53Z" fill="url(#glass)" stroke="#bafaff" stroke-width="2"/>
+              <path d="M-11 -38 L0 -20 L11 -38 L7 46 L0 68 L-7 46Z" fill="#f08b42"/>
+              <path d="M-235 125 L-185 47 L-160 48 L-203 130Z M235 125 L185 47 L160 48 L203 130Z" fill="#f08b42"/>
+              <path d="M-76 -32 L-42 -47 L-29 -25 L-59 -10Z M76 -32 L42 -47 L29 -25 L59 -10Z" fill="#e5edf4"/>
+              <path d="M-3 -180 L0 -196 L3 -180" stroke="#ffb36b" stroke-width="4"/>
+              <path d="M-246 142 L-225 148 M246 142 L225 148" stroke="#00e5ff" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="stage-crosshair cross-a">+</div><div class="stage-crosshair cross-b">+</div>
+      </div>
+      <div class="corner-coordinates">SECTOR 07-A<br>FRONTIER SPACE</div>
+    </section>
+
+    <section id="briefing-screen" class="screen briefing-screen hidden">
+      <div class="panel">
+        <p class="eyebrow">UGC HIGH COMMAND // INCOMING TRANSMISSION</p>
+        <h2>THE VANISHING</h2>
+        <p class="brief-lead">A colony on the edge of Coalition space has gone dark.</p>
+        <p>Resolute has intercepted a repeating signal from the Meridian frontier. No escape pods. No distress traffic. Just a transmission that predates every known human settlement.</p>
+        <div class="brief-grid"><div><small>PILOT</small><strong>COMMANDER ALEX RYDER</strong></div><div><small>ASSIGNMENT</small><strong>FIRST FLIGHT</strong></div><div><small>VESSEL</small><strong>R-27 WRAITH</strong></div></div>
+        <button id="brief-start" class="primary-btn">LAUNCH MISSION <span>→</span></button>
+        <button id="back-btn" class="text-btn">← RETURN</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <canvas id="game" width="960" height="600" aria-label="Space combat game"></canvas>
+      <div class="game-hud">
+        <div class="hud-left"><div class="hud-label">R-27 WRAITH <span> // UGC</span></div><div class="bar-row">HULL <div class="meter"><i id="hull-bar"></i></div><b id="hull-value">100</b></div><div class="bar-row">SHIELD <div class="meter shield"><i id="shield-bar"></i></div><b id="shield-value">100</b></div></div>
+        <div class="hud-center"><small>MISSION 01 // THE VANISHING</small><strong id="mission-objective">CLEAR THE HOSTILE CONTACTS</strong></div>
+        <div class="hud-right"><div class="hud-label">SCORE <strong id="score-value">000000</strong></div><div class="hud-label">SECTOR <strong>07-A</strong></div></div>
+      </div>
+      <div id="pause-overlay" class="overlay hidden"><div class="overlay-card"><p class="eyebrow">FLIGHT SYSTEMS SUSPENDED</p><h2>PAUSED</h2><button id="resume-btn" class="primary-btn">RESUME FLIGHT</button><button id="quit-btn" class="text-btn">ABORT TO TITLE</button></div></div>
+      <div id="result-overlay" class="overlay hidden"><div class="overlay-card"><p class="eyebrow" id="result-eyebrow">MISSION UPDATE</p><h2 id="result-title">SECTOR SECURED</h2><p id="result-copy">The frontier is quiet. For now.</p><button id="retry-btn" class="primary-btn">FLY AGAIN</button><button id="title-btn" class="text-btn">RETURN TO TITLE</button></div></div>
+      <div class="controls-hint">WASD / ARROWS MOVE &nbsp; • &nbsp; SPACE FIRE &nbsp; • &nbsp; SHIFT DASH &nbsp; • &nbsp; P PAUSE</div>
+    </section>
+    <footer class="site-footer"><span>© 2247 UNITED GALACTIC COALITION</span><span>AN INTERSTELLAR FLIGHT PROGRAM</span></footer>
+  </main>
+  <script src="src/game.js"></script>
+</body>
+</html>
