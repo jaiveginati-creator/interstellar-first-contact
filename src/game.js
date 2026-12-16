@@ -29,7 +29,7 @@
   function loop(now){if(!active||paused)return;const dt=Math.min((now-last)/1000,.033);last=now;update(dt);render();raf=requestAnimationFrame(loop);}
   function update(dt){elapsed+=dt;spawnClock+=dt;player.fire=Math.max(0,player.fire-dt);player.dash=Math.max(0,player.dash-dt);player.invuln=Math.max(0,player.invuln-dt);shake=Math.max(0,shake-dt*18);
     for(const s of stars){s.y+=s.z*38*dt;if(s.y>H){s.y=0;s.x=Math.random()*W;}}
-    let ax=0,ay=0;if(keys.has("ArrowLeft")||keys.has("a"))ax--;if(keys.has("ArrowRight")||keys.has("d"))ax++;if(keys.has("ArrowUp")||keys.has("w"))ay--;if(keys.has("ArrowDown")||keys.has("s"))ay++;
+    let ax=0,ay=0;if(keys.has("arrowleft")||keys.has("a"))ax--;if(keys.has("arrowright")||keys.has("d"))ax++;if(keys.has("arrowup")||keys.has("w"))ay--;if(keys.has("arrowdown")||keys.has("s"))ay++;
     const mag=Math.hypot(ax,ay)||1;const speed=keys.has("Shift")&&player.energy>0?570:330;if(keys.has("Shift")&&player.energy>0){player.energy=Math.max(0,player.energy-42*dt);player.dash=.12;}else player.energy=Math.min(100,player.energy+18*dt);
     player.x=clamp(player.x+ax/mag*speed*dt,35,W-35);player.y=clamp(player.y+ay/mag*speed*dt,50,H-42);
     if(keys.has(" ")&&player.fire<=0){firePlayer();player.fire=.17;}
